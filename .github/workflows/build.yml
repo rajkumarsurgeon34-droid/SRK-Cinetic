@@ -1,0 +1,72 @@
+name: Build SRK Cinetic (Android APK)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Core tests
+        run: node --test tests/core.test.mjs
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Put the app pages into the Android shell
+        run: |
+          mkdir -p android/app/src/main/assets
+          rm -rf android/app/src/main/assets/www
+          cp -r www android/app/src/main/assets/www
+      - name: Build APK
+        working-directory: android
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle assembleRelease --console=plain 2>&1 | tee build.log
+      - name: Report build errors
+        if: failure()
+        working-directory: android
+        shell: bash
+        run: |
+          grep -E "error:|e: |What went wrong|FAILURE|Exception|Could not|> " build.log | grep -v "^> Task" | head -20 | while IFS= read -r line; do echo "::error::${line//%/%25}"; done
+      - name: Check the APK
+        working-directory: android
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          unzip -p "$APK" 'classes*.dex' | grep -a -q 'Lcom/shazverse/srkcinetic/MainActivity;' || { echo 'MainActivity missing'; exit 1; }
+          for f in assets/www/index.html assets/www/js/app.js assets/www/js/engine.js assets/www/js/music.js assets/www/fonts/Anton-Regular.ttf; do unzip -l "$APK" | grep -q "$f" || { echo "$f missing"; exit 1; }; done
+          cp "$APK" ../SRK-Cinetic.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: SRK-Cinetic-apk, path: SRK-Cinetic.apk }
+
+  release:
+    needs: [android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v1.0.${{ github.run_number }}
+          name: SRK Cinetic app v1.0.${{ github.run_number }}
+          make_latest: true
+          body: |
+            **SRK-Cinetic.apk** — open on your Android phone to install or update (allow "Install unknown apps" if asked).
+
+            Type a brief, let Google Gemini write the script (or use Quick draft / a template), edit the scenes, then tap **Make video**. The film is animated and scored on your phone and saved to Movies/SRK Cinetic.
+          files: out/SRK-Cinetic.apk

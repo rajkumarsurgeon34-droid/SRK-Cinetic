@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "srk-cinetic",
+  "owner": {
+    "name": "Dr. M. Rajkumar (SRK)",
+    "url": "https://shazverse.com"
+  },
+  "description": "SRK Cinetic: motion design for AI agents.",
+  "plugins": [
+    {
+      "name": "srk-cinetic",
+      "source": "./",
+      "description": "SRK Cinetic: make launch films, product updates and visual explainers with an AI agent. Includes SRK Cinetic Studio for original motion design, music, sound effects and review, plus the SRK Cinetic 2 Remotion kit. Based on Cinetic by Leonxlnx (MIT)."
+    }
+  ]
+}

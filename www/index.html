@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B5FD9">
+  <title>SRK Cinetic</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icon.png" alt="" class="logo">
+    <div class="brand"><b>SRK Cinetic</b><span>Motion films from a brief</span></div>
+  </header>
+
+  <main>
+    <!-- CREATE -->
+    <section id="view-create" class="view active">
+      <h1>What is your film about?</h1>
+      <label class="field">
+        <span>Brief</span>
+        <textarea id="brief" rows="5" placeholder="Example: Launch film for SRK PDF, a free Android app to read, edit, scan and sign PDFs. Works offline. Made for doctors and students."></textarea>
+      </label>
+      <label class="field">
+        <span>Name or brand <small>(optional)</small></span>
+        <input id="brand" type="text" placeholder="e.g. SRK PDF">
+      </label>
+
+      <div class="field"><span>Kind of film</span><div class="chips" id="kind"></div></div>
+      <div class="field"><span>Length: <b id="lenLabel">20 s</b></span><input id="len" type="range" min="10" max="45" step="1" value="20"></div>
+      <div class="field"><span>Shape</span><div class="chips" id="format"></div></div>
+      <div class="field"><span>Colours</span><div class="swatches" id="palette"></div></div>
+      <div class="field"><span>Music</span><div class="chips" id="music"></div></div>
+
+      <div class="row gap">
+        <button class="btn primary big" id="btnAI">✨ Write with AI</button>
+        <button class="btn big" id="btnQuick">Quick draft</button>
+      </div>
+      <p class="note" id="aiNote"></p>
+
+      <h2>Or start from a template</h2>
+      <div class="templates" id="templates"></div>
+    </section>
+
+    <!-- STUDIO -->
+    <section id="view-studio" class="view">
+      <div class="stage-wrap">
+        <div class="stage" id="stage"><canvas id="preview"></canvas></div>
+        <div class="transport">
+          <button class="btn round" id="btnPlay" aria-label="Play">▶</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position">
+          <span id="time" class="time">0.0 / 0.0 s</span>
+        </div>
+      </div>
+
+      <div class="row gap wrap">
+        <button class="btn primary big" id="btnExport">🎬 Make video</button>
+        <select id="quality" aria-label="Quality">
+          <option value="720">720p (faster)</option>
+          <option value="1080">1080p (sharper)</option>
+        </select>
+      </div>
+
+      <details class="card" id="filmSettings">
+        <summary>Film settings</summary>
+        <label class="field"><span>Title</span><input id="fTitle" type="text"></label>
+        <div class="field"><span>Shape</span><div class="chips" id="fFormat"></div></div>
+        <div class="field"><span>Colours</span><div class="swatches" id="fPalette"></div></div>
+        <div class="field"><span>Music</span><div class="chips" id="fMusic"></div></div>
+        <div class="field"><span>Tempo: <b id="bpmLabel"></b> beats per minute</span><input id="fBpm" type="range" min="70" max="150" step="1"></div>
+      </details>
+
+      <h2>Scenes</h2>
+      <p class="note">Tap a scene to jump to it. Put *stars* around a word to colour it.</p>
+      <div id="scenes"></div>
+      <button class="btn big full" id="btnAddScene">＋ Add scene</button>
+    </section>
+
+    <!-- FILMS -->
+    <section id="view-films" class="view">
+      <h1>My films</h1>
+      <div id="films"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view">
+      <h1>Settings</h1>
+      <div class="card">
+        <h2>Google Gemini (for ✨ Write with AI)</h2>
+        <p class="note">Get a free key at <a href="#" id="keyLink">aistudio.google.com/apikey</a>. It stays on this phone.</p>
+        <label class="field"><span>API key</span><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+        <label class="field"><span>Model</span><select id="model"></select></label>
+        <div class="row gap"><button class="btn" id="btnSaveKey">Save</button><button class="btn" id="btnModels">Check key</button></div>
+        <p class="note" id="keyNote"></p>
+      </div>
+      <div class="card">
+        <h2>About</h2>
+        <p>SRK Cinetic <span id="ver"></span> · by Dr. M. Rajkumar (SRK) · ShazVerse Technologies</p>
+        <p class="note">Based on the open-source Cinetic project by Leonxlnx (MIT License). Fonts: Anton and Poppins (SIL Open Font License). Music and sound effects are made inside the app.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="create" class="active"><span>✍️</span>Create</button>
+    <button data-view="studio"><span>🎞️</span>Studio</button>
+    <button data-view="films"><span>📁</span>My films</button>
+    <button data-view="settings"><span>⚙️</span>Settings</button>
+  </nav>
+
+  <!-- Export overlay -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet">
+      <h2 id="ovTitle">Making your video…</h2>
+      <div class="ov-stage"><canvas id="ovCanvas"></canvas></div>
+      <div class="bar"><i id="ovBar"></i></div>
+      <p class="note" id="ovNote">Keep this screen open. The film plays once while it records.</p>
+      <div class="row gap wrap" id="ovButtons"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

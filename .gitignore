@@ -1,0 +1,30 @@
+# local installs and test output (the skills CLI treats these folders as skill sources)
+.claude/skills/
+.agents/skills/
+skills-lock.json
+
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+out/
+
+# working drafts: merged into references/ and the library before a release, never committed
+_drafts/
+
+# Local films, timing rehearsals and downloads from the launch examples
+/*.mp4
+/examples/loop/*.mp4
+/examples/jump/*.mp4
+/examples/jump/*-[0-9][0-9][0-9].png
+/*-[0-9][0-9][0-9].png
+/srk-cinetic-studio.zip
+/srk-cinetic-studio.skill
+
+# Android build output (the workflow copies www/ into the shell)
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+*.apk

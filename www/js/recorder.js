@@ -32,7 +32,7 @@ export function recordFilm(film, { width, height, fps = 30, bitrate, onProgress,
   const dest = actx.createMediaStreamDestination();
   const stream = canvas.captureStream(fps);
   for (const tr of dest.stream.getAudioTracks()) stream.addTrack(tr);
-  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: bitrate || Math.round(width * height * fps * 0.2), audioBitsPerSecond: 160000 });
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: bitrate || Math.min(6000000, Math.round(width * height * fps * 0.14)), audioBitsPerSecond: 160000 });
   const chunks = [];
   rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
   const dur = filmDuration(film);

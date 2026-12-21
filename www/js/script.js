@@ -25,7 +25,7 @@ Rules:
 - Mark at most one key word per scene with *stars* (punch and statement scenes).
 - Mix scene types; never two of the same type in a row.
 - End with a "logo" scene: text = the name, sub = a short tagline or call to action.
-- "beats" is how long a scene lasts in musical beats (2-16). Give heavier scenes more beats.
+- "beats" is how long a scene lasts in musical beats (2-24). Give heavier scenes more beats.
 - "compare": text = the old way, sub = the new way.
 - "counter": text = the number with its unit (e.g. "98%", "10x", "₹499"), sub = what it means.
 - "list": text = an optional short heading, items = 2-4 short points.
@@ -37,7 +37,7 @@ Return: {"title": string, "bpm": number 90-130, "scenes": [{"type": string, "tex
 
 export function userPrompt({ brief, kind, seconds }) {
   return `Kind of film: ${KINDS[kind] || kind}
-Target length: about ${seconds} seconds (${Math.max(4, Math.round(seconds / 3))}-${Math.max(5, Math.round(seconds / 2.2))} scenes).
+Target length: about ${seconds} seconds (${Math.min(40, Math.max(4, Math.round(seconds / 4.5)))}-${Math.min(40, Math.max(5, Math.round(seconds / 3)))} scenes).${seconds > 50 ? " This is a longer film: build it in parts (hook, problem, what it is, how it works, proof, details, call to action) and keep every scene new." : ""}
 Brief:
 ${brief}`;
 }

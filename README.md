@@ -10,7 +10,7 @@ Make motion films on your phone. Type a brief, let Google Gemini write the scrip
 
 - **Download:** the latest `SRK-Cinetic.apk` is on the [Releases](../../releases/latest) page. Every push to `main` builds a new one (`.github/workflows/build.yml`).
 - **Scenes:** big title, word punch, statement, number, list, before → after and end card. Put `*stars*` around a word to colour it.
-- **Shapes:** landscape 16:9, portrait 9:16 (Reels, WhatsApp Status) and square 1:1, in 720p or 1080p.
+- **Shapes:** landscape 16:9, portrait 9:16 (Reels, WhatsApp Status) and square 1:1, in 720p or 1080p, from 10 seconds up to 3 minutes.
 - **AI:** add a free Gemini API key in Settings. The key stays on the phone.
 - **Code:** the studio is in `www/` (`engine.js` draws every frame, `music.js` makes the score, `recorder.js` records the video). `android/` is the WebView shell. Run `node --test tests/core.test.mjs` for the tests.
 

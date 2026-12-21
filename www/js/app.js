@@ -86,8 +86,11 @@ function initCreate() {
   chips($("format"), FORMAT_LABELS, opts.format, (v) => { opts.format = v; save(); });
   swatches($("palette"), opts.palette, (v) => { opts.palette = v; save(); });
   chips($("music"), MUSIC_LABELS, opts.music, (v) => { opts.music = v; save(); });
-  $("len").value = opts.len; $("lenLabel").textContent = opts.len + " s";
-  $("len").oninput = () => { opts.len = +$("len").value; $("lenLabel").textContent = opts.len + " s"; save(); };
+  const lenText = (s) => (s < 60 ? s + " s" : Math.floor(s / 60) + " min" + (s % 60 ? " " + (s % 60) + " s" : ""));
+  const setLen = (v) => { opts.len = v; $("len").value = v; $("lenLabel").textContent = lenText(v); save(); };
+  setLen(Math.min(180, Math.max(10, opts.len)));
+  $("len").oninput = () => setLen(+$("len").value);
+  chips($("lenPresets"), { 15: "15 s", 30: "30 s", 60: "1 min", 90: "1½ min", 120: "2 min", 180: "3 min" }, String(opts.len), (v) => setLen(+v));
 
   $("btnAI").onclick = async () => {
     const brief = $("brief").value.trim();
@@ -204,7 +207,7 @@ function renderScenes() {
       e.stopPropagation();
       const a = b.dataset.a;
       if (a === "minus") s.beats = Math.max(2, s.beats - 1);
-      if (a === "plus") s.beats = Math.min(24, s.beats + 1);
+      if (a === "plus") s.beats = Math.min(32, s.beats + 1);
       if (a === "up" && i > 0) [film.scenes[i - 1], film.scenes[i]] = [film.scenes[i], film.scenes[i - 1]];
       if (a === "down" && i < film.scenes.length - 1) [film.scenes[i + 1], film.scenes[i]] = [film.scenes[i], film.scenes[i + 1]];
       if (a === "del") { if (film.scenes.length <= 1) { toast("A film needs at least one scene"); return; } film.scenes.splice(i, 1); }
@@ -223,6 +226,7 @@ function jumpTo(i) {
   drawPreview();
 }
 $("btnAddScene").onclick = () => {
+  if (film.scenes.length >= 40) { toast("40 scenes is the most a film can have"); return; }
   film.scenes.push({ type: "statement", text: "Your *new* line here", sub: "", items: [], beats: 8 });
   changed(true);
   jumpTo(film.scenes.length - 1);

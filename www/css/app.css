@@ -39,6 +39,7 @@ textarea { resize: vertical; }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--brand); }
 input[type=range] { width: 100%; accent-color: var(--brand); height: 32px; }
 
+#lenPresets { margin-top: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
 .chip.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }

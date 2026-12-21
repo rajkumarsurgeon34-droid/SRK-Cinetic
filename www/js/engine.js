@@ -51,7 +51,7 @@ export function normalizeFilm(f = {}) {
     scenes: [],
   };
   const list = Array.isArray(f.scenes) ? f.scenes : [];
-  for (const s of list.slice(0, 16)) {
+  for (const s of list.slice(0, 40)) {
     if (!s || typeof s !== "object") continue;
     const type = SCENE_TYPES[s.type] ? s.type : "statement";
     const items = Array.isArray(s.items) ? s.items.map((x) => String(x).trim()).filter(Boolean).slice(0, 4) : [];
@@ -60,7 +60,7 @@ export function normalizeFilm(f = {}) {
       text: String(s.text ?? "").trim().slice(0, 140),
       sub: String(s.sub ?? "").trim().slice(0, 120),
       items,
-      beats: clamp(Math.round(Number(s.beats) || defaultBeats(type)), 2, 24),
+      beats: clamp(Math.round(Number(s.beats) || defaultBeats(type)), 2, 32),
     };
     if (type === "list" && !scene.items.length && scene.text) scene.items = scene.text.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 4);
     if (!scene.text && !scene.items.length) continue;
@@ -97,7 +97,7 @@ export function fitToLength(film, seconds) {
   const b = beatSec(film);
   const total = film.scenes.reduce((a, s) => a + s.beats, 0) || 1;
   const want = Math.max(film.scenes.length * 2, Math.round(seconds / b));
-  for (const s of film.scenes) s.beats = clamp(Math.round((s.beats / total) * want), 2, 24);
+  for (const s of film.scenes) s.beats = clamp(Math.round((s.beats / total) * want), 2, 32);
   return film;
 }
 

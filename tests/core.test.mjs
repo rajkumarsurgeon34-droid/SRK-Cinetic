@@ -54,3 +54,12 @@ test("templates are valid", () => {
     assert.equal(f.scenes.length, t.film.scenes.length, t.id);
   }
 });
+
+test("long films up to 3 minutes", () => {
+  const scenes = Array.from({ length: 30 }, (_, i) => ({ type: i % 2 ? "punch" : "statement", text: "Scene " + i, beats: 8 }));
+  const f = normalizeFilm({ bpm: 110, scenes });
+  assert.equal(f.scenes.length, 30);
+  fitToLength(f, 180);
+  assert.ok(Math.abs(filmDuration(f) - TAIL - 180) < 6, String(filmDuration(f)));
+  assert.equal(normalizeFilm({ scenes: Array.from({ length: 60 }, () => ({ type: "title", text: "x" })) }).scenes.length, 40);
+});
